@@ -158,6 +158,33 @@ footer .disc{max-width:1080px;margin:0 auto;padding:0 22px 26px;font-size:11.5px
   .bolsa-sec a.btn{width:100%;text-align:center}
   .m-price-box .por{font-size:26px}
 }
+/* FAQ */
+.faq{margin-top:34px}
+.faq-head{text-align:center;margin-bottom:22px}
+.faq-head h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(24px,4vw,32px);color:var(--rio);letter-spacing:-.01em}
+.faq-head p{font-size:14.5px;color:var(--cinza);margin-top:6px}
+.faq-cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.faq-cat{padding:7px 14px;border:2px solid var(--linha);background:#fff;border-radius:20px;font-family:inherit;font-weight:600;font-size:12.5px;color:var(--cinza);cursor:pointer;transition:.15s}
+.faq-cat:hover{border-color:var(--folha)}
+.faq-cat.on{background:var(--rio);border-color:var(--rio);color:#fff}
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:820px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:border-color .15s}
+.faq-item.open{border-color:var(--manga)}
+.faq-q{width:100%;text-align:left;background:none;border:none;font-family:inherit;font-size:15px;font-weight:700;color:var(--tinta);padding:16px 50px 16px 18px;cursor:pointer;position:relative;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.faq-q .qic{flex:0 0 auto;font-size:17px;line-height:1.2}
+.faq-q .qcat{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--manga-d);background:#fdf0d5;padding:2px 7px;border-radius:6px;margin-bottom:4px}
+.faq-q::after{content:"+";position:absolute;right:18px;top:14px;font-size:22px;font-weight:400;color:var(--manga-d);transition:transform .2s}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;padding:0 18px}
+.faq-item.open .faq-a{max-height:400px;padding:0 18px 16px 46px}
+.faq-a p{font-size:14px;color:#3f4a44;line-height:1.55}
+.faq-a p+p{margin-top:8px}
+.faq-a b{color:var(--rio)}
+.faq-a .passos{margin:8px 0 0;padding-left:2px;list-style:none}
+.faq-a .passos li{font-size:13.5px;color:#3f4a44;padding:3px 0 3px 22px;position:relative}
+.faq-a .passos li::before{content:"→";position:absolute;left:0;color:var(--manga-d);font-weight:700}
+.faq-empty{text-align:center;color:var(--cinza);padding:24px;font-size:14px}
+@media(max-width:560px){.faq-q{font-size:14px;padding-right:44px}.faq-item.open .faq-a{padding-left:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -197,6 +224,15 @@ footer .disc{max-width:1080px;margin:0 auto;padding:0 22px 26px;font-size:11.5px
       <p>Nos cursos <b>presenciais e semipresenciais</b>, o valor promocional é garantido com a bolsa do parceiro. Nos cursos <b>EAD e Flex</b>, você já paga o promocional — e ainda pode usar a bolsa para um <b>desconto extra</b>. <span class="promo">Adesão por R$ 24,90 · vagas limitadas!</span></p>
     </div>
     <a class="btn" href="https://bolsaki.com.br/" target="_blank" rel="noopener">Ver bolsas ↗</a>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="faq-head">
+      <h2>Perguntas frequentes</h2>
+      <p>As principais dúvidas de matrícula, bolsa e mensalidade.</p>
+    </div>
+    <div class="faq-cats" id="faq-cats"></div>
+    <div class="faq-list" id="faq-list"></div>
   </section>
 </main>
 
@@ -344,6 +380,104 @@ function fechar(){modal.classList.remove("on");document.body.style.overflow="";}
 document.getElementById("m-close").onclick=fechar;
 modal.addEventListener("click",e=>{if(e.target===modal)fechar();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fechar();});
+
+// ---- FAQ ----
+const FAQ = [
+  { cat:"Bolsas", ic:"🎓", q:"Como faço para adquirir uma bolsa?",
+    a:["A bolsa é adquirida por um <b>parceiro externo</b> da instituição, e o processo tem <b>duas etapas</b>:",
+       "passos:Adesão à bolsa pelo parceiro (Bolsaki);Inscrição e matrícula na instituição.",
+       "Importante: a contratação da bolsa <b>não substitui a matrícula</b>."] },
+  { cat:"Bolsas", ic:"💳", q:"A bolsa tem alguma taxa?",
+    a:["Depende da oferta do parceiro. Em algumas campanhas há uma <b>taxa única de adesão</b> (por exemplo, R$ 24,90), que não é a mensalidade do curso.",
+       "Após a contratação, o desconto segue as condições apresentadas pelo parceiro."] },
+  { cat:"Financeiro", ic:"🎓", q:"A mensalidade é fixa até o final do curso?",
+    a:["O valor segue a condição informada no momento da contratação da bolsa.",
+       "A instituição pode fazer <b>reajustes previstos em contrato</b>. Se você adquiriu uma bolsa, o desconto seguirá as condições do parceiro."] },
+  { cat:"Financeiro", ic:"💰", q:"No contrato aparece o valor integral. Vou pagar esse valor?",
+    a:["Não necessariamente. É normal o contrato mostrar o <b>valor integral</b> da mensalidade.",
+       "Se você adquiriu uma bolsa, o desconto é aplicado depois na mensalidade, conforme a condição contratada."] },
+  { cat:"Bolsas", ic:"❌", q:"Aderi à bolsa, mas escolhi o curso errado. E agora?",
+    a:["Recomendamos <b>não fazer uma nova adesão imediatamente</b>.",
+       "Entre em contato conosco informando o curso escolhido por engano, para orientarmos o procedimento correto."] },
+  { cat:"Bolsas", ic:"❌", q:"Adquiri a bolsa para o turno errado. Posso trocar?",
+    a:["A bolsa é contratada com condições específicas de <b>curso, turno e modalidade</b>.",
+       "É preciso verificar diretamente com o parceiro responsável se há como alterar ou se será necessária uma nova contratação."] },
+  { cat:"Matrícula", ic:"📝", q:"Fiz a matrícula no curso errado. Posso cancelar?",
+    a:["É possível solicitar o cancelamento, mas há <b>prazos e procedimentos específicos</b> para cada caso.",
+       "Recomendamos comparecer à Secretaria/Central de Matrículas da unidade para verificar sua situação."] },
+  { cat:"Matrícula", ic:"🔄", q:"Quero trocar de curso. Posso simplesmente alterar minha matrícula?",
+    a:["Não é possível garantir a alteração diretamente.",
+       "Dependendo do caso, pode ser necessário <b>cancelar a matrícula atual e fazer uma nova inscrição</b>. A disponibilidade de vagas também precisa ser verificada."] },
+  { cat:"Curso", ic:"🌅", q:"Posso trocar meu turno da noite para manhã?",
+    a:["Sim, é possível solicitar a troca de turno, mas depende dos <b>prazos e procedimentos</b> da instituição e da disponibilidade de vagas.",
+       "Confirme diretamente com a Secretaria Acadêmica a possibilidade no seu caso."] },
+  { cat:"Curso", ic:"💻", q:"Posso trocar do presencial para EAD?",
+    a:["Não é possível trocar diretamente. Para mudar do <b>Presencial para o EAD</b>, é preciso cancelar a matrícula atual e fazer uma nova matrícula na modalidade EAD, se houver disponibilidade."] },
+  { cat:"Matrícula", ic:"📚", q:"Já estudo em outra faculdade. Posso fazer transferência?",
+    a:["No momento, <b>não realizamos transferências externas</b>.",
+       "Para ingressar, é necessário fazer uma nova inscrição e matrícula, seguindo o processo de ingresso normalmente."] },
+  { cat:"Matrícula", ic:"📚", q:"Já cursei disciplinas em outra faculdade. Posso aproveitar?",
+    a:["No momento, <b>não realizamos o aproveitamento de disciplinas</b> já cursadas.",
+       "Para ingressar conosco, é necessário seguir o processo de nova matrícula."] },
+  { cat:"Curso", ic:"📅", q:"Quando começam as aulas?",
+    a:["A data de início depende do curso e da turma.",
+       "Para os ingressantes do período atual, as aulas podem começar em <b>31/08</b>, conforme a modalidade e o curso. Confirme sempre a data específica da sua matrícula."] },
+  { cat:"Curso", ic:"🏫", q:"Como descubro minha sala?",
+    a:["Se a sala e a turma ainda não aparecem no Portal do Aluno, procure a <b>Portaria ou a Secretaria Acadêmica</b> da unidade, que poderá consultar e informar a sala correta."] },
+  { cat:"Curso", ic:"👨‍🏫", q:"Posso escolher o horário das aulas?",
+    a:["Não. O horário é definido conforme a <b>turma, curso e turno</b> disponíveis. O aluno não escolhe livremente os horários das aulas."] },
+  { cat:"Financeiro", ic:"💰", q:"Existe alguma taxa depois que eu fizer a matrícula?",
+    a:["As cobranças dependem das condições do processo de matrícula e da bolsa contratada.",
+       "Depois da matrícula, eventuais cobranças adicionais devem ser verificadas conforme os serviços ou procedimentos solicitados pelo aluno."] },
+  { cat:"Matrícula", ic:"🔐", q:"Minha senha não funciona. O que faço?",
+    a:["Primeiro, use a opção <b>“Esqueci minha senha”</b> no Portal do Aluno.",
+       "Se o código de recuperação não chegar, verifique a caixa de <b>spam</b>. Persistindo, podemos verificar seu cadastro e orientar a redefinição."] },
+  { cat:"Matrícula", ic:"📄", q:"Não consigo enviar meu documento. Posso finalizar a matrícula?",
+    a:["Se o sistema permitir, você pode <b>finalizar a matrícula e anexar o documento depois</b>.",
+       "Também é possível resolver na Secretaria Acadêmica, entregando o documento presencialmente conforme a orientação da instituição."] },
+  { cat:"Matrícula", ic:"🎓", q:"Ainda não tenho meu certificado do Ensino Médio. Posso me matricular?",
+    a:["Em algumas situações, o aluno pode realizar o processo e apresentar o documento depois.",
+       "Havendo prazo para complementar a documentação, envie <b>o quanto antes</b> para evitar pendências."] },
+  { cat:"Financeiro", ic:"💳", q:"Onde pago minha mensalidade?",
+    a:["Acesse o <b>Portal do Aluno → Financeiro</b> para consultar os boletos disponíveis.",
+       "A forma de pagamento depende da situação financeira cadastrada para o aluno."] },
+];
+const FAQ_CATS = ["Todas","Bolsas","Matrícula","Financeiro","Curso"];
+let faqCat = "Todas";
+function faqA(arr){
+  return arr.map(bloco=>{
+    if(bloco.startsWith("passos:")){
+      const itens=bloco.slice(7).split(";");
+      return "<ul class='passos'>"+itens.map(i=>`<li>${i}</li>`).join("")+"</ul>";
+    }
+    return `<p>${bloco}</p>`;
+  }).join("");
+}
+function renderFaq(){
+  const cats=document.getElementById("faq-cats"); cats.innerHTML="";
+  FAQ_CATS.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="faq-cat"+(c===faqCat?" on":""); b.textContent=c;
+    b.onclick=()=>{faqCat=c;renderFaq();};
+    cats.appendChild(b);
+  });
+  const list=document.getElementById("faq-list"); list.innerHTML="";
+  const itens=FAQ.filter(f=>faqCat==="Todas"||f.cat===faqCat);
+  if(!itens.length){list.innerHTML="<div class='faq-empty'>Nenhuma pergunta nesta categoria.</div>";return;}
+  itens.forEach(f=>{
+    const item=document.createElement("div"); item.className="faq-item";
+    item.innerHTML=`
+      <button class="faq-q"><span class="qic">${f.ic}</span><span><span class="qcat">${f.cat}</span><br>${f.q}</span></button>
+      <div class="faq-a">${faqA(f.a)}</div>`;
+    item.querySelector(".faq-q").onclick=()=>{
+      const aberto=item.classList.contains("open");
+      list.querySelectorAll(".faq-item").forEach(x=>x.classList.remove("open"));
+      if(!aberto) item.classList.add("open");
+    };
+    list.appendChild(item);
+  });
+}
+renderFaq();
 
 render();
 </script>
